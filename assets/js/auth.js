@@ -17,7 +17,7 @@ const Auth = {
                         <div class="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-4 animate-float">
                             <i data-lucide="zap" class="w-8 h-8 text-white"></i>
                         </div>
-                        <h1 class="text-3xl font-black gradient-text">SkillBridge</h1>
+                        <h1 class="text-3xl font-black gradient-text">FXI Global Career</h1>
                         <p class="text-surface-400 mt-2">Bridge the gap to your dream career</p>
                     </div>
 
@@ -236,7 +236,7 @@ const Auth = {
         try {
             const res = await api('api/auth.php?action=verify-otp', 'POST', { email: this.otpEmail, otp });
             App.user = res.user;
-            toast('Welcome to SkillBridge!', 'success');
+            toast('Welcome to FXI Global Career!', 'success');
 
             // Check if name is set
             if (!res.user.name || res.user.name === '') {
@@ -255,7 +255,7 @@ const Auth = {
     askName() {
         openModal(`
             <div class="p-6">
-                <h3 class="text-xl font-bold text-surface-100 mb-2">Welcome to SkillBridge! 🎉</h3>
+                <h3 class="text-xl font-bold text-surface-100 mb-2">Welcome to FXI Global Career! 🎉</h3>
                 <p class="text-sm text-surface-400 mb-5">What should we call you?</p>
                 <input type="text" id="new-user-name" class="form-input mb-4" placeholder="Enter your full name" autofocus>
                 <button onclick="Auth.saveName()" class="btn btn-primary w-full">Continue</button>

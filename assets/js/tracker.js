@@ -1,5 +1,5 @@
 /**
- * SkillBridge - Job Application Tracker
+ * FXI Global Career - Job Application Tracker
  */
 const Tracker = {
     async renderDetail(appId) {

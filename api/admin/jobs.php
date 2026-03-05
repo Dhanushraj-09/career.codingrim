@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Admin Jobs Management API
+ * FXI Global Career - Admin Jobs Management API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';

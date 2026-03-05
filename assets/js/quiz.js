@@ -1,5 +1,5 @@
 /**
- * SkillBridge - Quiz Engine
+ * FXI Global Career - Quiz Engine
  */
 
 const Quiz = {

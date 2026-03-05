@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Admin Student Management API
+ * FXI Global Career - Admin Student Management API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -226,9 +226,11 @@ function handleUpdateApplicationStatus() {
     $stmt = $db->prepare("INSERT INTO notifications (user_id, title, message, type) VALUES (?, ?, ?, ?)");
     $stmt->execute([$app['user_id'], $notifTitle, $notifMsg, $notifType]);
     
-    // Send email for selection
+    // Send email for selection or shortlisting
     if ($newStatus === 'selected') {
         sendSelectionEmail($app['email'], $app['name'], $app['job_title'], $app['company']);
+    } elseif ($newStatus === 'shortlisted') {
+        sendShortlistedEmail($app['email'], $app['name'], $app['job_title'], $app['company']);
     }
     
     successResponse([], 'Application status updated to ' . $newStatus);

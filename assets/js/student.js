@@ -1,5 +1,5 @@
 /**
- * SkillBridge - Student Dashboard & Profile
+ * FXI Global Career - Student Dashboard & Profile
  */
 
 const StudentDashboard = {

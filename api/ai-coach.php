@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - AI Career Coach API (Gemini Integration)
+ * FXI Global Career - AI Career Coach API (Gemini Integration)
  */
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -64,7 +64,7 @@ function handleQuizFeedback() {
         }
     }
     
-    $prompt = "You are an AI career coach for a student career portal called SkillBridge. A student just completed the \"{$attempt['title']}\" assessment.\n\n";
+    $prompt = "You are an AI career coach for a student career portal called FXI Global Career. A student just completed the \"{$attempt['title']}\" assessment.\n\n";
     $prompt .= "Score: {$attempt['score']}% ({$attempt['correct_answers']}/{$attempt['total_questions']} correct)\n";
     $prompt .= "Passed: " . ($attempt['passed'] ? 'Yes' : 'No') . "\n\n";
     
@@ -122,7 +122,7 @@ function handleResumeAdvice() {
     $skills = $profile['skills'] ? json_decode($profile['skills'], true) : [];
     $projects = $profile['projects'] ? json_decode($profile['projects'], true) : [];
     
-    $prompt = "You are an AI career coach for SkillBridge student portal. Help this student optimize their resume.\n\n";
+    $prompt = "You are an AI career coach for FXI Global Career student portal. Help this student optimize their resume.\n\n";
     $prompt .= "Student: {$profile['name']}\n";
     $prompt .= "Current Skills: " . implode(', ', $skills) . "\n";
     $prompt .= "Projects: " . json_encode($projects) . "\n";
@@ -175,7 +175,7 @@ function handleInterviewPrep() {
         if ($app) $appStatus = "Application Status: {$app['status']}\n";
     }
     
-    $prompt = "You are an AI career coach for SkillBridge. Generate interview preparation material.\n\n";
+    $prompt = "You are an AI career coach for FXI Global Career. Generate interview preparation material.\n\n";
     $prompt .= $jobInfo;
     $prompt .= $appStatus;
     $prompt .= "Interview Type: $type\n\n";
@@ -224,7 +224,7 @@ function handleCareerPath() {
     
     $skills = $profile['skills'] ? json_decode($profile['skills'], true) : [];
     
-    $prompt = "You are an AI career coach for SkillBridge. Provide personalized career path recommendations.\n\n";
+    $prompt = "You are an AI career coach for FXI Global Career. Provide personalized career path recommendations.\n\n";
     $prompt .= "Student: {$profile['name']}\n";
     $prompt .= "Skills: " . implode(', ', $skills) . "\n";
     $prompt .= "Education: " . ($profile['education'] ?: 'Not provided') . "\n\n";

@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Authentication & Session Middleware
+ * FXI Global Career - Authentication & Session Middleware
  */
 
 require_once __DIR__ . '/db.php';

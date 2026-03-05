@@ -1,5 +1,5 @@
 /**
- * SkillBridge - Job Portal (Search, Detail, Apply)
+ * FXI Global Career - Job Portal (Search, Detail, Apply)
  */
 const Jobs = {
     currentPage: 1, currentType: '', currentSearch: '',

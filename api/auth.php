@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Authentication API
+ * FXI Global Career - Authentication API
  * Endpoints: send-otp, verify-otp, admin-login, logout, check-session
  */
 

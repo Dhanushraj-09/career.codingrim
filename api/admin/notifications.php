@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Admin Notifications API
+ * FXI Global Career - Admin Notifications API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -38,18 +38,28 @@ function handleSendNotification() {
     
     $data = getRequestBody();
     $userId = (int)($data['user_id'] ?? 0);
+    $email = sanitize($data['email'] ?? '');
     $title = sanitize($data['title'] ?? '');
     $message = sanitize($data['message'] ?? '');
     $type = sanitize($data['type'] ?? 'info');
     $sendEmail = (bool)($data['send_email'] ?? false);
     
-    if (!$userId || empty($title) || empty($message)) {
-        errorResponse('User ID, title, and message are required');
+    if ((!$userId && empty($email)) || empty($title) || empty($message)) {
+        errorResponse('User ID or Email, title, and message are required');
     }
     
     $db = getDB();
     
-    // Verify user exists
+    // Resolve email to user_id if needed
+    if (!$userId && !empty($email)) {
+        $stmt = $db->prepare("SELECT id FROM users WHERE email = ?");
+        $stmt->execute([$email]);
+        $row = $stmt->fetch();
+        if (!$row) errorResponse('Student with this email not found');
+        $userId = $row['id'];
+    }
+
+    // Verify user exists and get info for email
     $stmt = $db->prepare("SELECT name, email FROM users WHERE id = ?");
     $stmt->execute([$userId]);
     $user = $stmt->fetch();

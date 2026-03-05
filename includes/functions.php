@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Shared Utility Functions
+ * FXI Global Career - Shared Utility Functions
  */
 
 /**

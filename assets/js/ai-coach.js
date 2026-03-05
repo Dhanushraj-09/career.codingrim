@@ -1,5 +1,5 @@
 /**
- * SkillBridge - AI Career Coach
+ * FXI Global Career - AI Career Coach
  */
 const AICoach = {
     async render() {

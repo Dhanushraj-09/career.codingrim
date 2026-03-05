@@ -1,5 +1,5 @@
 /**
- * SkillBridge - Main Application (SPA Router & Core)
+ * FXI Global Career - Main Application (SPA Router & Core)
  */
 
 const App = {
@@ -21,6 +21,9 @@ const App = {
             const ls = document.getElementById('loading-screen');
             if (ls) { ls.style.opacity = '0'; setTimeout(() => ls.remove(), 300); }
         }, 500);
+
+        // Polling for notifications
+        setInterval(() => this.loadNotifBadge(), 30000);
     },
 
     async checkSession() {
@@ -132,7 +135,7 @@ const App = {
                             <i data-lucide="zap" class="w-5 h-5 text-white"></i>
                         </div>
                         <div>
-                            <h1 class="text-lg font-bold gradient-text">SkillBridge</h1>
+                            <h1 class="text-lg font-bold gradient-text">FXI Global Career</h1>
                             <p class="text-xs text-surface-400">${isAdmin ? 'Admin Panel' : 'Career Portal'}</p>
                         </div>
                     </div>

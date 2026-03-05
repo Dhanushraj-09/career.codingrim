@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Admin Email Templates API
+ * FXI Global Career - Admin Email Templates API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';

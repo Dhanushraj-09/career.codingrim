@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - Quiz/Assessment API
+ * FXI Global Career - Quiz/Assessment API
  */
 
 require_once __DIR__ . '/../includes/auth.php';

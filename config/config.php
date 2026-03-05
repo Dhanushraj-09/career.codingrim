@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge Career Portal - Configuration
+ * FXI Global Career Portal - Configuration
  */
 
 // Database Configuration
@@ -11,7 +11,7 @@ define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 // Application Settings
-define('APP_NAME', 'SkillBridge');
+define('APP_NAME', 'FXI Global Career');
 define('APP_URL', 'http://localhost:8000');
 define('APP_VERSION', '1.0.0');
 
@@ -37,8 +37,8 @@ define('SESSION_LIFETIME', 86400); // 24 hours
 define('DEV_MODE', false);
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
-define('SMTP_USER', 'dhanushraj.codingrim@gmail.com');
-define('SMTP_PASS', 'kidxblztxoghdtzy');
+define('SMTP_USER', 'connect@fxilogistics.com');
+define('SMTP_PASS', 'rgjupbvtmbtjzkkx');
 
 // CORS & Headers
 header('Content-Type: application/json; charset=UTF-8');

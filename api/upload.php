@@ -1,6 +1,6 @@
 <?php
 /**
- * SkillBridge - File Upload API (Resume)
+ * FXI Global Career - File Upload API (Resume)
  */
 
 require_once __DIR__ . '/../includes/auth.php';

@@ -1,5 +1,5 @@
 /**
- * SkillBridge - Admin Panel
+ * FXI Global Career - Admin Panel
  */
 const Admin = {
     // ====================== DASHBOARD ======================
@@ -237,7 +237,7 @@ const Admin = {
                 <div class="flex items-center justify-between mb-6"><div><h1 class="text-2xl font-bold text-surface-100">Quizzes</h1><p class="text-surface-400 mt-1">Manage assessments</p></div><button onclick="Admin.showQuizForm()" class="btn btn-primary"><i data-lucide="plus" class="w-4 h-4"></i> New Quiz</button></div>
                 ${quizzes.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📝</div><p class="empty-state-title">No quizzes yet</p></div>' : `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${quizzes.map((q, i) => `
-                    <div class="card card-hover animate-slide-up stagger-${Math.min(i + 1, 6)}"><div class="flex items-center justify-between mb-2"><h3 class="font-semibold text-surface-200">${escHtml(q.title)}</h3><span class="badge ${q.is_active ? 'badge-success' : 'badge-danger'}">${q.is_active ? 'Active' : 'Inactive'}</span></div>
+                    <div class="card card-hover animate-slide-up stagger-${Math.min(i + 1, 6)}"><div class="flex items-center justify-between mb-2"><h3 class="font-semibold text-surface-200"><span class="px-2 py-0.5 rounded bg-primary-500/10 text-primary-400 text-xs font-mono mr-2">ID: ${q.id}</span> ${escHtml(q.title)}</h3><span class="badge ${q.is_active ? 'badge-success' : 'badge-danger'}">${q.is_active ? 'Active' : 'Inactive'}</span></div>
                     <p class="text-sm text-surface-400 mb-3">${q.total_questions || 0} questions • ${q.duration_minutes || 30} min • ${q.passing_score || 60}% to pass</p>
                     <div class="flex gap-2"><button onclick="Admin.showQuizForm(${q.id})" class="btn btn-secondary btn-sm flex-1">Edit</button><button onclick="Admin.deleteQuiz(${q.id})" class="btn btn-ghost btn-sm text-red-400">Delete</button></div></div>
                 `).join('')}</div>`}`;
@@ -250,8 +250,18 @@ const Admin = {
         if (id) { try { const r = await api(`api/admin/quizzes.php?action=detail&id=${id}`); quiz = r.quiz; } catch (e) { } }
         this._editQuiz = quiz;
         this._editQuiz.questions = quiz.questions || [];
-        openModal(`<div class="p-6 max-h-[80vh] overflow-y-auto"><h3 class="text-lg font-bold text-surface-100 mb-4">${id ? 'Edit' : 'New'} Quiz</h3>
-            <div class="space-y-3">
+        openModal(`<div class="p-6 max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-surface-100">${id ? 'Edit Quiz' : 'New Quiz'}</h3>
+                ${id ? `<div class="flex items-center gap-2 bg-primary-500/10 border border-primary-500/20 px-3 py-1.5 rounded-xl">
+                    <span class="text-xs font-semibold text-primary-400 uppercase tracking-wider">Quiz ID:</span>
+                    <span class="text-lg font-mono font-bold text-primary-300">#${id}</span>
+                    <button onclick="navigator.clipboard.writeText('${id}'); toast('ID Copied!', 'success')" class="p-1.5 hover:bg-primary-500/20 rounded-lg text-primary-400 transition-colors" title="Copy ID">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>` : ''}
+            </div>
+            <div class="space-y-4">
                 <div><label class="form-label">Title</label><input type="text" id="qf-title" class="form-input" value="${escHtml(quiz.title)}"></div>
                 <div><label class="form-label">Description</label><textarea id="qf-desc" class="form-input" rows="2">${escHtml(quiz.description || '')}</textarea></div>
                 <div class="grid grid-cols-3 gap-3"><div><label class="form-label">Duration (min)</label><input type="number" id="qf-dur" class="form-input" value="${quiz.duration_minutes}"></div><div><label class="form-label">Pass Score (%)</label><input type="number" id="qf-pass" class="form-input" value="${quiz.passing_score}"></div><div><label class="form-label">Active</label><select id="qf-active" class="form-input"><option value="1" ${quiz.is_active ? 'selected' : ''}>Yes</option><option value="0" ${!quiz.is_active ? 'selected' : ''}>No</option></select></div></div>
@@ -268,10 +278,6 @@ const Admin = {
                 <hr class="border-surface-700/50">
                 <div class="flex items-center justify-between mb-2">
                     <h4 class="font-semibold text-surface-200">Questions</h4>
-                    <div class="flex items-center gap-2">
-                        <input type="number" id="qf-bulk-count" class="form-input py-1 px-2 w-16 text-xs" value="3" min="1" max="50">
-                        <button onclick="Admin.addMultipleQuestions()" class="btn btn-ghost btn-sm text-xs border border-surface-700">Bulk Add</button>
-                    </div>
                 </div>
                 <div id="qf-questions">${this._editQuiz.questions.map((q, i) => this.renderQuestionField(q, i)).join('')}</div>
                 <button onclick="Admin.addQuestion()" class="btn btn-secondary btn-sm w-full"><i data-lucide="plus" class="w-4 h-4"></i> Add Single Question</button>
@@ -302,19 +308,12 @@ const Admin = {
         container.appendChild(div.firstChild);
     },
 
-    addMultipleQuestions() {
-        const count = parseInt(document.getElementById('qf-bulk-count').value || 0);
-        if (count <= 0) return toast('Please enter a valid count', 'error');
-        if (count > 50) return toast('Max 50 questions at once', 'error');
-
+    addQuestion() {
         const container = document.getElementById('qf-questions');
-        for (let i = 0; i < count; i++) {
-            const idx = container.children.length;
-            const div = document.createElement('div');
-            div.innerHTML = this.renderQuestionField({}, idx);
-            container.appendChild(div.firstChild);
-        }
-        toast(`Added ${count} question slots`, 'success');
+        const idx = container.children.length;
+        const div = document.createElement('div');
+        div.innerHTML = this.renderQuestionField({}, idx);
+        container.appendChild(div.firstChild);
     },
 
     async generateWithAI() {
@@ -366,9 +365,16 @@ const Admin = {
             questions
         };
         try {
-            if (id) { data.id = id; await api('api/admin/quizzes.php?action=update', 'POST', data); }
-            else { await api('api/admin/quizzes.php?action=create', 'POST', data); }
-            closeModal(); toast(`Quiz ${id ? 'updated' : 'created'}!`, 'success'); this.renderQuizzes();
+            if (id) {
+                data.id = id;
+                await api('api/admin/quizzes.php?action=update', 'POST', data);
+                toast(`Quiz updated!`, 'success');
+            } else {
+                const res = await api('api/admin/quizzes.php?action=create', 'POST', data);
+                toast(`Quiz created! (ID: ${res.quiz_id})`, 'success');
+            }
+            closeModal();
+            this.renderQuizzes();
         } catch (e) { toast(e.message, 'error'); }
     },
 

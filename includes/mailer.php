@@ -12,12 +12,12 @@ use PHPMailer\PHPMailer\Exception;
  * Send OTP to email
  */
 function sendOTP($email, $otp) {
-    $subject = "Your SkillBridge OTP Code - $otp";
+    $subject = "FXI Global Career OTP Code - $otp";
     $body = getOTPEmailBody($otp);
     
     if (DEV_MODE) {
         // In dev mode, log OTP (it'll also be returned in API response)
-        error_log("SkillBridge OTP for $email: $otp");
+        error_log("FXI Global Career OTP for $email: $otp");
         return true;
     }
     
@@ -31,7 +31,7 @@ function sendNotificationEmail($email, $name, $subject, $message) {
     $body = getNotificationEmailBody($name, $subject, $message);
     
     if (DEV_MODE) {
-        error_log("SkillBridge Email to $email: $subject");
+        error_log("FXI Global Career Email to $email: $subject");
         return true;
     }
     
@@ -64,7 +64,40 @@ function sendSelectionEmail($email, $name, $jobTitle, $company) {
     }
     
     if (DEV_MODE) {
-        error_log("SkillBridge Selection Email to $email: $subject");
+        error_log("FXI Global Career Selection Email to $email: $subject");
+        return true;
+    }
+    
+    return sendEmail($email, $subject, $body);
+}
+
+/**
+ * Send shortlisted notification email
+ */
+function sendShortlistedEmail($email, $name, $jobTitle, $company) {
+    $db = getDB();
+    $stmt = $db->prepare("SELECT body, subject FROM email_templates WHERE name = 'application_shortlisted' AND is_active = 1");
+    $stmt->execute();
+    $template = $stmt->fetch();
+    
+    if ($template) {
+        $body = str_replace(
+            ['{{name}}', '{{job_title}}', '{{company}}'],
+            [$name, $jobTitle, $company],
+            $template['body']
+        );
+        $subject = str_replace(
+            ['{{name}}', '{{job_title}}', '{{company}}'],
+            [$name, $jobTitle, $company],
+            $template['subject']
+        );
+    } else {
+        $subject = "You have been shortlisted! - $jobTitle";
+        $body = "<p>Hi $name,</p><p>Great news! You have been shortlisted for $jobTitle at $company.</p>";
+    }
+    
+    if (DEV_MODE) {
+        error_log("FXI Global Career Shortlisted Email to $email: $subject");
         return true;
     }
     
@@ -117,7 +150,7 @@ function getOTPEmailBody($otp) {
     return '
     <div style="font-family:Arial,sans-serif;max-width:500px;margin:0 auto;padding:30px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:16px;">
         <div style="background:white;border-radius:12px;padding:30px;text-align:center;">
-            <h2 style="color:#6366f1;margin-bottom:10px;">🎓 SkillBridge</h2>
+            <h2 style="color:#6366f1;margin-bottom:10px;">🎓 FXI Global Career</h2>
             <p style="color:#64748b;margin-bottom:20px;">Your verification code is:</p>
             <div style="background:#f1f5f9;border-radius:8px;padding:20px;margin:20px 0;">
                 <h1 style="color:#6366f1;font-size:36px;letter-spacing:8px;margin:0;">' . $otp . '</h1>
@@ -134,13 +167,13 @@ function getNotificationEmailBody($name, $title, $message) {
     return '
     <div style="font-family:Arial,sans-serif;max-width:500px;margin:0 auto;padding:30px;background:#f8fafc;border-radius:16px;">
         <div style="background:white;border-radius:12px;padding:30px;">
-            <h2 style="color:#6366f1;margin-bottom:5px;">🎓 SkillBridge</h2>
+            <h2 style="color:#6366f1;margin-bottom:5px;">🎓 FXI Global Career</h2>
             <hr style="border:none;border-top:1px solid #e2e8f0;margin:15px 0;">
             <p>Hi <strong>' . htmlspecialchars($name) . '</strong>,</p>
             <h3 style="color:#334155;">' . htmlspecialchars($title) . '</h3>
             <p style="color:#475569;line-height:1.6;">' . nl2br(htmlspecialchars($message)) . '</p>
             <hr style="border:none;border-top:1px solid #e2e8f0;margin:15px 0;">
-            <p style="color:#94a3b8;font-size:12px;">— SkillBridge Team</p>
+            <p style="color:#94a3b8;font-size:12px;">— FXI Global Career Team</p>
         </div>
     </div>';
 }
