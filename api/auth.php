@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Authentication API
+ * CODINGRIM CAREER - Authentication API
  * Endpoints: send-otp, verify-otp, admin-login, logout, check-session
  */
 
@@ -44,12 +44,15 @@ function handleSendOTP() {
         errorResponse('Please enter a valid email address');
     }
     
-    // Check if email is admin
-    if ($email === ADMIN_EMAIL) {
-        errorResponse('Admin accounts use direct login');
-    }
-    
+    // Check if email belongs to an admin
     $db = getDB();
+    $stmt = $db->prepare("SELECT role FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    $userCheck = $stmt->fetch();
+    
+    if ($userCheck && $userCheck['role'] === 'admin') {
+        errorResponse('Admin accounts use direct login via the Admin tab');
+    }
     
     // Rate limit check: Check if an OTP was sent within the last 60 seconds
     $stmt = $db->prepare("SELECT created_at FROM otp_codes WHERE email = ? ORDER BY created_at DESC LIMIT 1");
@@ -164,32 +167,47 @@ function handleVerifyOTP() {
 }
 
 /**
- * Admin login (direct password-less for admin@0gmail.com)
+ * Admin login - Step 1: Verify email & password, then send OTP
  */
 function handleAdminLogin() {
     if (getMethod() !== 'POST') errorResponse('Method not allowed', 405);
     
     $data = getRequestBody();
     $email = sanitize($data['email'] ?? '');
-    
-    if ($email !== ADMIN_EMAIL) {
-        errorResponse('Invalid admin credentials');
-    }
+    $password = $data['password'] ?? '';
     
     $db = getDB();
-    $stmt = $db->prepare("SELECT id, email, name, role FROM users WHERE email = ? AND role = 'admin'");
+    $stmt = $db->prepare("SELECT id, email, name, role, password FROM users WHERE email = ? AND role = 'admin'");
     $stmt->execute([$email]);
     $admin = $stmt->fetch();
     
-    if (!$admin) {
-        errorResponse('Admin account not found');
+    if (!$admin || !password_verify($password, $admin['password'])) {
+        errorResponse('Invalid admin credentials');
     }
     
-    loginUser($admin['id']);
+    // Valid password - now send OTP
+    $otp = generateOTP(OTP_LENGTH);
+    $expiresAt = date('Y-m-d H:i:s', strtotime('+' . OTP_EXPIRY_MINUTES . ' minutes'));
     
-    successResponse([
-        'user' => $admin
-    ], 'Admin login successful');
+    // Invalidate previous OTPs
+    $stmt = $db->prepare("UPDATE otp_codes SET is_used = 1 WHERE email = ? AND is_used = 0");
+    $stmt->execute([$email]);
+    
+    $stmt = $db->prepare("INSERT INTO otp_codes (user_id, email, otp_code, expires_at) VALUES (?, ?, ?, ?)");
+    $stmt->execute([$admin['id'], $email, $otp, $expiresAt]);
+    
+    // Send OTP email
+    $sent = sendOTP($email, $otp);
+    if (!$sent) {
+        errorResponse('Failed to send OTP email');
+    }
+    
+    $response = ['success' => true, 'message' => 'OTP sent to admin email'];
+    if (DEV_MODE) {
+        $response['dev_otp'] = $otp;
+    }
+    
+    jsonResponse($response);
 }
 
 /**

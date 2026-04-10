@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - AI Career Coach API (Gemini Integration)
+ * CODINGRIM CAREER - AI Career Coach API (Gemini Integration)
  */
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -64,7 +64,7 @@ function handleQuizFeedback() {
         }
     }
     
-    $prompt = "You are an AI career coach for a student career portal called FXI Global Career. A student just completed the \"{$attempt['title']}\" assessment.\n\n";
+    $prompt = "You are an AI career coach for a student career portal called CODINGRIM CAREER. A student just completed the \"{$attempt['title']}\" assessment.\n\n";
     $prompt .= "Score: {$attempt['score']}% ({$attempt['correct_answers']}/{$attempt['total_questions']} correct)\n";
     $prompt .= "Passed: " . ($attempt['passed'] ? 'Yes' : 'No') . "\n\n";
     
@@ -122,18 +122,19 @@ function handleResumeAdvice() {
     $skills = $profile['skills'] ? json_decode($profile['skills'], true) : [];
     $projects = $profile['projects'] ? json_decode($profile['projects'], true) : [];
     
-    $prompt = "You are an AI career coach for FXI Global Career student portal. Help this student optimize their resume.\n\n";
+    $prompt = "You are an AI career coach for CODINGRIM CAREER student portal. Help this student optimize their resume.\n\n";
     $prompt .= "Student: {$profile['name']}\n";
     $prompt .= "Current Skills: " . implode(', ', $skills) . "\n";
     $prompt .= "Projects: " . json_encode($projects) . "\n";
     $prompt .= "Summary: " . ($profile['summary'] ?: 'Not provided') . "\n\n";
     $prompt .= $jobInfo;
-    $prompt .= "Please provide:\n";
-    $prompt .= "1. Key resume keywords to include for this role\n";
-    $prompt .= "2. Suggested project ideas that would strengthen their profile\n";
-    $prompt .= "3. Skills gap analysis - what they should learn\n";
-    $prompt .= "4. Resume formatting and content tips\n";
-    $prompt .= "\nKeep the response concise and actionable. Use markdown formatting.";
+    $prompt .= "Please provide a comprehensive analysis with the following sections:\n";
+    $prompt .= "1. **Match Score**: Estimate a percentage match (0-100%) between the student's profile and the target job (if provided, otherwise general market readiness).\n";
+    $prompt .= "2. **Key Keywords**: List specific keywords and technical terms they should include in their resume.\n";
+    $prompt .= "3. **Skills Gap Analysis**: Explicitly list skills they are missing for this specific path/role.\n";
+    $prompt .= "4. **Resume Optimization**: Specific bullet points on how to rephrase or highlight their existing projects/experience.\n";
+    $prompt .= "5. **Strategic Advice**: 2-3 high-level tips to make their profile stand out.\n";
+    $prompt .= "\nUse professional, encouraging tone. Format everything with clear markdown headers and tables where appropriate.";
     
     $feedback = callGeminiAPI($prompt);
     
@@ -175,7 +176,7 @@ function handleInterviewPrep() {
         if ($app) $appStatus = "Application Status: {$app['status']}\n";
     }
     
-    $prompt = "You are an AI career coach for FXI Global Career. Generate interview preparation material.\n\n";
+    $prompt = "You are an AI career coach for CODINGRIM CAREER. Generate interview preparation material.\n\n";
     $prompt .= $jobInfo;
     $prompt .= $appStatus;
     $prompt .= "Interview Type: $type\n\n";
@@ -224,7 +225,7 @@ function handleCareerPath() {
     
     $skills = $profile['skills'] ? json_decode($profile['skills'], true) : [];
     
-    $prompt = "You are an AI career coach for FXI Global Career. Provide personalized career path recommendations.\n\n";
+    $prompt = "You are an AI career coach for CODINGRIM CAREER. Provide personalized career path recommendations and structured roadmaps.\n\n";
     $prompt .= "Student: {$profile['name']}\n";
     $prompt .= "Skills: " . implode(', ', $skills) . "\n";
     $prompt .= "Education: " . ($profile['education'] ?: 'Not provided') . "\n\n";
@@ -236,12 +237,13 @@ function handleCareerPath() {
         }
     }
     
-    $prompt .= "\nPlease provide:\n";
-    $prompt .= "1. Top 3 career paths that match their skills and interests\n";
-    $prompt .= "2. For each path: required skills, estimated learning timeline, and job market outlook\n";
-    $prompt .= "3. Immediate action items to pursue each path\n";
-    $prompt .= "4. Online courses or certifications to consider\n";
-    $prompt .= "\nKeep the response concise and actionable. Use markdown formatting.";
+    $prompt .= "\nPlease provide a detailed career guidance report:\n";
+    $prompt .= "1. **Top 3 Recommended Paths**: Identify the best career fits based on their background.\n";
+    $prompt .= "2. **Detailed Roadmap for Each Path**: For the top path, provide a step-by-step roadmap (Month 1, Month 2, etc.) including specific technical skills and certifications.\n";
+    $prompt .= "3. **Skills to Acquire**: A prioritized list of skills they need to learn, categorized by 'Immediate' and 'Long-term'.\n";
+    $prompt .= "4. **Job Market Insights**: Salary expectations and growth potential for these roles in the current market.\n";
+    $prompt .= "5. **Actionable Checklist**: A 5-point 'Start Today' checklist.\n";
+    $prompt .= "\nUse beautiful markdown formatting with tables, bold text, and bullet points. Make it look like a professional career plan.";
     
     $feedback = callGeminiAPI($prompt);
     
@@ -315,8 +317,59 @@ function handleGenerateQuiz() {
  * Call Google Gemini API
  */
 function callGeminiAPI($prompt) {
-    if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
-        // Return mock response in dev mode without API key
+    if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY_HERE' || empty(GEMINI_API_KEY)) {
+        // Return dynamic mock responses for better preview experience
+        if (strpos($prompt, 'resume') !== false || strpos($prompt, 'Match Score') !== false) {
+            return "## Resume Analysis Preview 🚀\n\n" .
+                   "### 📊 Match Score: 85%\n" .
+                   "Based on your profile, you are a strong candidate! Here is what we found:\n\n" .
+                   "### 🔑 Key Keywords to Include\n" .
+                   "| Category | Keywords |\n" .
+                   "| :--- | :--- |\n" .
+                   "| **Technical** | Full-stack development, API Integration, Cloud Deployment |\n" .
+                   "| **Tools** | Git, Docker, VS Code, Postman |\n" .
+                   "| **Soft Skills** | Team Leadership, Problem Solving, Agile methodology |\n\n" .
+                   "### 💡 Skills Gap Analysis\n" .
+                   "- **Advanced Database Optimization**: Consider learning indexing and sharding.\n" .
+                   "- **Unit Testing**: Strengthen your profile with Jest or PHPUnit knowledge.\n\n" .
+                   "### 📝 Optimization Tips\n" .
+                   "- **Highlight your Projects**: Use the STAR method to describe your \"E-commerce Platform\" project.\n" .
+                   "- **Quantify Results**: instead of \"Built a website\", say \"Improved page load speed by 40%\".\n\n" .
+                   "> **Note:** This is a dynamic preview. To get real-time AI analysis of YOUR specific profile, please add your Google Gemini API key to `config/config.php`.";
+        }
+        
+        if (strpos($prompt, 'career path') !== false || strpos($prompt, 'roadmap') !== false) {
+            return "## Personalized Career Roadmap Preview 🛣️\n\n" .
+                   "### 🌟 Recommended Path: Senior Web Developer\n" .
+                   "Based on your current skill set, we've designed this 6-month growth plan:\n\n" .
+                   "#### 📅 Phase 1: Mastery (Months 1-2)\n" .
+                   "- Focus on advanced JavaScript patterns and React/Next.js.\n" .
+                   "- Build 2 full-stack projects using modern CSS frameworks.\n\n" .
+                   "#### 📅 Phase 2: Architecture (Months 3-4)\n" .
+                   "- Learn system design and backend scalability.\n" .
+                   "- Get certified in AWS or Google Cloud fundamentals.\n\n" .
+                   "#### 📅 Phase 3: Leadership (Months 5-6)\n" .
+                   "- Focus on open-source contributions.\n" .
+                   "- Improve soft skills for lead roles.\n\n" .
+                   "### 📈 Job Market Insights\n" .
+                   "| Role | Avg. Salary | Growth | Demand |\n" .
+                   "| :--- | :--- | :--- | :--- |\n" .
+                   "| Web Developer | ₹8-15 LPA | 25% | Very High |\n\n" .
+                   "> **Note:** This is a dynamic preview. Configure your GEMINI_API_KEY in `config/config.php` for a 100% personalized analysis.";
+        }
+
+        if (strpos($prompt, 'interview') !== false) {
+             return "## Interview Training Preview 🎙️\n\n" .
+                    "### 🛠️ Practice Questions\n" .
+                    "1. **\"Can you describe a challenging bug you solved recently?\"**\n" .
+                    "   *Tip: Use the STAR method (Situation, Task, Action, Result).* \n\n" .
+                    "2. **\"How do you handle conflict in a dev team or project?\"**\n" .
+                    "   *Tip: Focus on communication and constructive feedback.*\n\n" .
+                    "3. **\"Explain the difference between SQL and NoSQL in scale.\"**\n" .
+                    "   *Tip: Talk about horizontal vs vertical scaling.*\n\n" .
+                    "> **Note:** Get 10+ personalized questions by adding your Gemini API key to `config/config.php`.";
+        }
+
         return "## AI Career Coach\n\n> **Note:** Gemini API key not configured. Please add your API key to `config/config.php` to enable AI-powered career coaching.\n\n### Sample Feedback\nThis is a placeholder response. Once configured, the AI coach will provide:\n- Personalized performance analysis\n- Specific learning recommendations\n- Career path guidance\n- Interview preparation tips";
     }
     

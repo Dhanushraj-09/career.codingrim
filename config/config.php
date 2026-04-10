@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career Portal - Configuration
+ * CODINGRIM CAREER Portal - Configuration
  */
 
 // Database Configuration
@@ -11,8 +11,8 @@ define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 // Application Settings
-define('APP_NAME', 'FXI Global Career');
-define('APP_URL', 'http://localhost:8000');
+define('APP_NAME', 'CODINGRIM CAREER');
+define('APP_URL', 'https://career.codingrim.com');
 define('APP_VERSION', '1.0.0');
 
 // Google Gemini API
@@ -28,7 +28,7 @@ define('QUIZ_RETAKE_DAYS', 7);
 define('QUIZ_RESULT_VISIBILITY_HOURS', 24);
 
 // Admin Credentials
-define('ADMIN_EMAIL', 'admin@0gmail.com');
+define('ADMIN_EMAIL', 'hr.codingrim@gmail.com');
 
 // Session Settings
 define('SESSION_LIFETIME', 86400); // 24 hours
@@ -37,8 +37,8 @@ define('SESSION_LIFETIME', 86400); // 24 hours
 define('DEV_MODE', false);
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
-define('SMTP_USER', 'connect@fxilogistics.com');
-define('SMTP_PASS', 'rgjupbvtmbtjzkkx');
+define('SMTP_USER', 'hr.codingrim@gmail.com');
+define('SMTP_PASS', 'keiqocyaqaiocnnu');
 
 // CORS & Headers
 header('Content-Type: application/json; charset=UTF-8');

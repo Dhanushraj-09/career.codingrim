@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Admin Dashboard API
+ * CODINGRIM CAREER - Admin Dashboard API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -121,17 +121,15 @@ function handleStats() {
             'registration_trend' => $registrationTrend,
             'application_trend' => $applicationTrend,
             'job_types' => $jobTypes
-        ], $statusCounts)
+        ], $statusCounts),
+        'recent_activity' => getRecentActivityData($db)
     ]);
 }
 
 /**
- * Recent activity feed
+ * Helper to fetch recent activity
  */
-function handleRecentActivity() {
-    requireAdmin();
-    $db = getDB();
-    
+function getRecentActivityData($db) {
     $activities = [];
     
     // Recent registrations
@@ -176,5 +174,14 @@ function handleRecentActivity() {
     // Sort by date descending
     usort($activities, function($a, $b) { return strtotime($b['date']) - strtotime($a['date']); });
     
-    successResponse(['recent_activity' => array_slice($activities, 0, 15)]);
+    return array_slice($activities, 0, 15);
+}
+
+/**
+ * Recent activity feed (kept for backwards compatibility or standalone use)
+ */
+function handleRecentActivity() {
+    requireAdmin();
+    $db = getDB();
+    successResponse(['recent_activity' => getRecentActivityData($db)]);
 }

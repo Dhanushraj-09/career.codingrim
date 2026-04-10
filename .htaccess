@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Adjust RewriteBase to match the project subdirectory
+    RewriteBase /ctscareer/
+    
+    # If the file exists, serve it immediately
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Resolve assets from any deep link (e.g. .../assets/... -> assets/...)
+    RewriteRule (^|.*/)(assets|config|includes|api)/(.*)$ $2/$3 [L,QSA]
+
+    # SPA routing - redirect everything else to index.html
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [L]
+</IfModule>

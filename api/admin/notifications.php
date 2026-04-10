@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Admin Notifications API
+ * CODINGRIM CAREER - Admin Notifications API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -25,8 +25,41 @@ switch ($action) {
     case 'mark-read':
         handleMarkRead();
         break;
+    case 'delete':
+        handleDeleteNotification();
+        break;
     default:
         errorResponse('Invalid action', 400);
+}
+
+/**
+ * Delete a notification
+ */
+function handleDeleteNotification() {
+    if (getMethod() !== 'POST') errorResponse('Method not allowed', 405);
+    $user = requireLogin();
+    
+    $data = getRequestBody();
+    $notifId = (int)($data['id'] ?? 0);
+    if (!$notifId) errorResponse('Notification ID required');
+    
+    $db = getDB();
+    
+    if ($user['role'] === 'admin') {
+        // Admin can delete any notification
+        $stmt = $db->prepare("DELETE FROM notifications WHERE id = ?");
+        $stmt->execute([$notifId]);
+    } else {
+        // Students can only delete notifications sent specifically to them
+        // We don't delete broadcasts for students as it affects others
+        $stmt = $db->prepare("DELETE FROM notifications WHERE id = ? AND user_id = ? AND is_broadcast = 0");
+        $stmt->execute([$notifId, $user['id']]);
+        if ($stmt->rowCount() === 0) {
+            errorResponse('Notification not found or cannot be deleted', 403);
+        }
+    }
+    
+    successResponse([], 'Notification deleted successfully');
 }
 
 /**

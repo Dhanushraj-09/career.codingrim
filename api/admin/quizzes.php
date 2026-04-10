@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Admin Quiz Management API
+ * CODINGRIM CAREER - Admin Quiz Management API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -55,17 +55,14 @@ function handleCreateQuiz() {
     if (empty($data['title'])) errorResponse('Title is required');
     if (empty($data['questions']) || !is_array($data['questions'])) errorResponse('Questions are required');
     
+    if (count($data['questions']) < 5) errorResponse('Quiz must have at least 5 questions');
+
     $questions = [];
     foreach ($data['questions'] as $i => $q) {
-        if (empty($q['question']) || empty($q['options']) || !isset($q['correct'])) {
-            errorResponse("Question " . ($i + 1) . " is incomplete");
-        }
-        $questions[] = [
-            'id' => $i + 1,
-            'question' => $q['question'],
-            'options' => $q['options'],
-            'correct' => (int)$q['correct']
-        ];
+        $type = $q['type'] ?? 'mcq';
+        if (empty($q['question'])) errorResponse("Question " . ($i + 1) . " text is required");
+        
+        $questions[] = $q; // Use the raw question data as it's already formatted by the frontend
     }
     
     $db = getDB();
@@ -104,19 +101,11 @@ function handleUpdateQuiz() {
     }
     
     if (isset($data['questions']) && is_array($data['questions'])) {
-        $questions = [];
-        foreach ($data['questions'] as $i => $q) {
-            $questions[] = [
-                'id' => $i + 1,
-                'question' => $q['question'],
-                'options' => $q['options'],
-                'correct' => (int)$q['correct']
-            ];
-        }
+        if (count($data['questions']) < 5) errorResponse('Quiz must have at least 5 questions');
         $updates[] = "questions = ?";
-        $params[] = json_encode($questions);
+        $params[] = json_encode($data['questions']);
         $updates[] = "total_questions = ?";
-        $params[] = count($questions);
+        $params[] = count($data['questions']);
     }
     
     if (empty($updates)) errorResponse('No fields to update');

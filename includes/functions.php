@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Shared Utility Functions
+ * CODINGRIM CAREER - Shared Utility Functions
  */
 
 /**

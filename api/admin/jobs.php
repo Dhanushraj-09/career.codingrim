@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Admin Jobs Management API
+ * CODINGRIM CAREER - Admin Jobs Management API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -59,7 +59,7 @@ function handleListJobs() {
     
     $offset = ($page - 1) * $perPage;
     $stmt = $db->prepare("SELECT j.*, q.title as quiz_title,
-                          (SELECT COUNT(*) FROM applications WHERE job_id = j.id) as applicant_count
+                          (SELECT COUNT(*) FROM applications WHERE job_id = j.id) as application_count
                           FROM jobs j LEFT JOIN quizzes q ON j.quiz_id = q.id
                           WHERE $whereClause ORDER BY j.created_at DESC LIMIT $perPage OFFSET $offset");
     $stmt->execute($params);
@@ -160,12 +160,24 @@ function handleJobApplications() {
     if (!$jobId) errorResponse('Job ID required');
     
     $db = getDB();
-    $stmt = $db->prepare("SELECT a.*, u.name, u.email, sp.phone, sp.skills 
-                          FROM applications a 
-                          JOIN users u ON a.user_id = u.id 
-                          LEFT JOIN student_profiles sp ON a.user_id = sp.user_id
-                          WHERE a.job_id = ? ORDER BY a.applied_at DESC");
-    $stmt->execute([$jobId]);
+    
+    // Get job details first to find the quiz_id
+    $jobStmt = $db->prepare("SELECT quiz_id FROM jobs WHERE id = ?");
+    $jobStmt->execute([$jobId]);
+    $job = $jobStmt->fetch();
+    $quizId = $job ? $job['quiz_id'] : null;
+
+    $query = "SELECT a.*, u.name, u.email, sp.phone, sp.skills, j.title as job_title" . 
+             ($quizId ? ", (SELECT MAX(score) FROM quiz_attempts qa WHERE qa.user_id = a.user_id AND qa.quiz_id = ?) as quiz_score" : ", NULL as quiz_score") .
+             " FROM applications a 
+               JOIN users u ON a.user_id = u.id 
+               JOIN jobs j ON a.job_id = j.id
+               LEFT JOIN student_profiles sp ON a.user_id = sp.user_id
+               WHERE a.job_id = ? ORDER BY a.applied_at DESC";
+
+    $params = $quizId ? [$quizId, $jobId] : [$jobId];
+    $stmt = $db->prepare($query);
+    $stmt->execute($params);
     $applications = $stmt->fetchAll();
     
     foreach ($applications as &$app) {

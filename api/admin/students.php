@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Admin Student Management API
+ * CODINGRIM CAREER - Admin Student Management API
  */
 
 require_once __DIR__ . '/../../includes/auth.php';
@@ -27,6 +27,9 @@ switch ($action) {
         break;
     case 'update-status':
         handleUpdateApplicationStatus();
+        break;
+    case 'create':
+        handleCreateStudent();
         break;
     default:
         errorResponse('Invalid action', 400);
@@ -96,7 +99,8 @@ function handleStudentDetail() {
     $db = getDB();
     
     $stmt = $db->prepare("SELECT u.*, sp.phone, sp.location, sp.education, sp.skills, sp.projects, 
-                          sp.certifications, sp.summary, sp.resume_url, sp.linkedin_url, sp.github_url, sp.portfolio_url
+                          sp.certifications, sp.summary, sp.resume_url, sp.linkedin_url, sp.github_url, sp.portfolio_url,
+                          sp.date_of_birth
                           FROM users u 
                           LEFT JOIN student_profiles sp ON u.id = sp.user_id 
                           WHERE u.id = ? AND u.role = 'student'");
@@ -235,3 +239,37 @@ function handleUpdateApplicationStatus() {
     
     successResponse([], 'Application status updated to ' . $newStatus);
 }
+
+/**
+ * Create a new student account
+ */
+function handleCreateStudent() {
+    if (getMethod() !== 'POST') errorResponse('Method not allowed', 405);
+    requireAdmin();
+    
+    $data = getRequestBody();
+    $email = sanitize($data['email'] ?? '');
+    $name = sanitize($data['name'] ?? '');
+    
+    if (empty($email) || !isValidEmail($email)) errorResponse('Valid email required');
+    if (empty($name)) errorResponse('Name is required');
+    
+    $db = getDB();
+    
+    // Check if email already exists
+    $stmt = $db->prepare("SELECT id FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    if ($stmt->fetch()) errorResponse('Email already registered');
+    
+    // Create new student user
+    $stmt = $db->prepare("INSERT INTO users (email, name, role, is_verified) VALUES (?, ?, 'student', 1)");
+    $stmt->execute([$email, $name]);
+    $userId = $db->lastInsertId();
+    
+    // Create empty profile
+    $stmt = $db->prepare("INSERT INTO student_profiles (user_id) VALUES (?)");
+    $stmt->execute([$userId]);
+    
+    successResponse(['id' => $userId], 'Student created successfully');
+}
+

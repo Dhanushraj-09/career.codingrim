@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Database Connection (PDO Singleton)
+ * CODINGRIM CAREER - Database Connection (PDO Singleton)
  */
 
 require_once __DIR__ . '/../config/config.php';

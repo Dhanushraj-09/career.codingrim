@@ -3,10 +3,18 @@ const Auth = {
     devOtp: '',
     resendTimer: 0,
     timerInterval: null,
+    isAdminFlow: false,
 
-    renderLogin(container) {
+    renderLogin(container, type = 'student') {
+        this.isAdminFlow = (type === 'admin');
         container.innerHTML = `
             <div class="min-h-screen hero-gradient flex items-center justify-center p-4 relative overflow-hidden">
+                <!-- Back Button -->
+                <a href="/" class="absolute top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0a0f1d]/80 border border-blue-500/20 text-blue-200/60 hover:text-white hover:bg-surface-100 transition-all group">
+                    <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+                    <span class="text-sm font-medium">Back to Home</span>
+                </a>
+
                 <!-- Decorative blobs -->
                 <div class="decoration-blob w-96 h-96 bg-primary-500 -top-48 -left-48" style="position:absolute;"></div>
                 <div class="decoration-blob w-72 h-72 bg-accent-500 -bottom-36 -right-36" style="position:absolute;"></div>
@@ -14,26 +22,24 @@ const Auth = {
                 <div class="w-full max-w-md relative z-10">
                     <!-- Logo -->
                     <div class="text-center mb-8 animate-fade-in">
-                        <div class="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-4 animate-float">
-                            <i data-lucide="zap" class="w-8 h-8 text-white"></i>
-                        </div>
-                        <h1 class="text-3xl font-black gradient-text">FXI Global Career</h1>
-                        <p class="text-surface-400 mt-2">Bridge the gap to your dream career</p>
+                        <img src="assets/img/logo.png" alt="Logo" class="w-20 h-20 mx-auto mb-4 animate-float object-contain">
+                        <h1 class="text-3xl font-black gradient-text">CODINGRIM CAREER</h1>
+                        <p class="text-blue-200/60 mt-2">Bridge the gap to your dream career</p>
                     </div>
 
                     <!-- Login Card -->
-                    <div class="glass-card p-8 animate-slide-up stagger-2">
-                        <!-- Tabs -->
-                        <div class="tab-nav mb-6">
-                            <button class="tab-btn tab-btn-active flex-1" id="tab-student" onclick="Auth.switchTab('student')">Student Login</button>
-                            <button class="tab-btn flex-1" id="tab-admin" onclick="Auth.switchTab('admin')">Admin Login</button>
+                    <div class="glass-card card-glow p-8 animate-slide-up stagger-2">
+                        <!-- Tabs Hidden as per user request -->
+                        <div class="tab-nav mb-6 hidden">
+                            <button class="tab-btn ${type === 'student' ? 'tab-btn-active' : ''} flex-1" id="tab-student" onclick="Auth.switchTab('student')">Student Login</button>
+                            <button class="tab-btn ${type === 'admin' ? 'tab-btn-active' : ''} flex-1" id="tab-admin" onclick="Auth.switchTab('admin')">Admin Login</button>
                         </div>
 
                         <!-- Student Login Form -->
-                        <div id="form-student">
+                        <div id="form-student" class="${type !== 'student' ? 'hidden' : ''}">
                             <div id="step-email">
-                                <h3 class="text-lg font-semibold text-surface-200 mb-1">Welcome back!</h3>
-                                <p class="text-sm text-surface-400 mb-6">Enter your email to receive an OTP</p>
+                                <h3 class="text-lg font-semibold text-blue-100 mb-1">Welcome back!</h3>
+                                <p class="text-sm text-blue-200/60 mb-6">Enter your email to receive an OTP</p>
                                 <div class="mb-4">
                                     <label class="form-label">Email Address</label>
                                     <input type="email" id="login-email" class="form-input" placeholder="you@example.com" onkeydown="if(event.key==='Enter')Auth.sendOTP()">
@@ -44,8 +50,8 @@ const Auth = {
                             </div>
 
                             <div id="step-otp" class="hidden">
-                                <h3 class="text-lg font-semibold text-surface-200 mb-1">Verify OTP</h3>
-                                <p class="text-sm text-surface-400 mb-6">Enter the 6-digit code sent to <span id="otp-email-display" class="text-primary-400 font-medium"></span></p>
+                                <h3 class="text-lg font-semibold text-blue-100 mb-1">Verify OTP</h3>
+                                <p class="text-sm text-blue-200/60 mb-6">Enter the 6-digit code sent to <span id="otp-email-display" class="text-blue-400 font-medium"></span></p>
                                 <div id="dev-otp-display" class="hidden mb-4 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/30 text-center">
                                     <p class="text-xs text-yellow-400 mb-1">Dev Mode OTP:</p>
                                     <p class="text-2xl font-bold text-yellow-300 tracking-widest" id="dev-otp-value"></p>
@@ -56,10 +62,10 @@ const Auth = {
                                 </button>
                                 
                                 <div class="text-center mt-6">
-                                    <p class="text-sm text-surface-400" id="timer-text">
-                                        Didn't receive code? <span id="resend-countdown" class="text-primary-400 font-bold">00:00</span>
+                                    <p class="text-sm text-blue-200/60" id="timer-text">
+                                        Didn't receive code? <span id="resend-countdown" class="text-blue-400 font-bold">00:00</span>
                                     </p>
-                                    <button onclick="Auth.resendOTP()" id="btn-resend" class="text-primary-400 font-semibold text-sm hover:underline hidden">
+                                    <button onclick="Auth.resendOTP()" id="btn-resend" class="text-blue-400 font-semibold text-sm hover:underline hidden">
                                         Resend OTP Code
                                     </button>
                                 </div>
@@ -71,15 +77,19 @@ const Auth = {
                         </div>
 
                         <!-- Admin Login Form -->
-                        <div id="form-admin" class="hidden">
-                            <h3 class="text-lg font-semibold text-surface-200 mb-1">Admin Access</h3>
-                            <p class="text-sm text-surface-400 mb-6">Login with admin credentials</p>
+                        <div id="form-admin" class="${type !== 'admin' ? 'hidden' : ''}">
+                            <h3 class="text-lg font-semibold text-blue-100 mb-1">Admin Access</h3>
+                            <p class="text-sm text-blue-200/60 mb-6">Login with admin credentials</p>
                             <div class="mb-4">
                                 <label class="form-label">Admin Email</label>
-                                <input type="email" id="admin-email" class="form-input" value="admin@0gmail.com" readonly>
+                                <input type="email" id="admin-email" class="form-input" placeholder="admin@example.com" value="${type === 'admin' ? '' : ''}">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="admin-password" class="form-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')Auth.adminLogin()">
                             </div>
                             <button onclick="Auth.adminLogin()" id="btn-admin-login" class="btn btn-primary w-full btn-lg">
-                                Login as Admin <i data-lucide="shield" class="w-4 h-4"></i>
+                                Next: Send OTP <i data-lucide="shield" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </div>
@@ -112,6 +122,7 @@ const Auth = {
         try {
             const res = await api('api/auth.php?action=send-otp', 'POST', { email });
             this.otpEmail = email;
+            this.isAdminFlow = false;
 
             // Show OTP step
             document.getElementById('step-email').classList.add('hidden');
@@ -236,13 +247,19 @@ const Auth = {
         try {
             const res = await api('api/auth.php?action=verify-otp', 'POST', { email: this.otpEmail, otp });
             App.user = res.user;
-            toast('Welcome to FXI Global Career!', 'success');
+            toast('Welcome to CODINGRIM CAREER!', 'success');
 
             // Check if name is set
             if (!res.user.name || res.user.name === '') {
                 setTimeout(() => this.askName(), 500);
             } else {
-                window.location.hash = res.user.role === 'admin' ? '#admin-dashboard' : '#dashboard';
+                const redirect = localStorage.getItem('redirectAfterLogin');
+                if (redirect) {
+                    localStorage.removeItem('redirectAfterLogin');
+                    App.navigate(redirect);
+                } else {
+                    App.navigate(res.user.role === 'admin' ? '/admin-dashboard' : '/dashboard');
+                }
             }
         } catch (e) {
             toast(e.message || 'Invalid OTP', 'error');
@@ -255,8 +272,8 @@ const Auth = {
     askName() {
         openModal(`
             <div class="p-6">
-                <h3 class="text-xl font-bold text-surface-100 mb-2">Welcome to FXI Global Career! 🎉</h3>
-                <p class="text-sm text-surface-400 mb-5">What should we call you?</p>
+                <h3 class="text-xl font-bold text-white mb-2">Welcome to CODINGRIM CAREER! 🎉</h3>
+                <p class="text-sm text-blue-200/60 mb-5">What should we call you?</p>
                 <input type="text" id="new-user-name" class="form-input mb-4" placeholder="Enter your full name" autofocus>
                 <button onclick="Auth.saveName()" class="btn btn-primary w-full">Continue</button>
             </div>
@@ -270,32 +287,66 @@ const Auth = {
             await api('api/student.php?action=update-name', 'POST', { name });
             App.user.name = name;
             closeModal();
-            window.location.hash = '#dashboard';
+
+            const redirect = localStorage.getItem('redirectAfterLogin');
+            if (redirect) {
+                localStorage.removeItem('redirectAfterLogin');
+                App.navigate(redirect);
+            } else {
+                App.navigate('/dashboard');
+            }
         } catch (e) {
             toast(e.message, 'error');
         }
     },
 
     async adminLogin() {
+        const email = document.getElementById('admin-email').value;
+        const password = document.getElementById('admin-password').value;
+        if (!password) { toast('Please enter the admin password', 'warning'); return; }
+
         const btn = document.getElementById('btn-admin-login');
         btn.disabled = true;
-        btn.innerHTML = '<div class="spinner"></div> Logging in...';
+        btn.innerHTML = '<div class="spinner"></div> Verifying...';
 
         try {
-            const res = await api('api/auth.php?action=admin-login', 'POST', { email: 'admin@0gmail.com' });
-            App.user = res.user;
-            toast('Welcome, Admin!', 'success');
-            window.location.hash = '#admin-dashboard';
+            const res = await api('api/auth.php?action=admin-login', 'POST', { email, password });
+            this.otpEmail = email;
+            this.isAdminFlow = true;
+
+            // Switch to OTP step
+            document.getElementById('form-admin').classList.add('hidden');
+            document.getElementById('form-student').classList.remove('hidden'); // Show student form container
+            document.getElementById('step-email').classList.add('hidden'); // But hide email step
+            const otpStep = document.getElementById('step-otp');
+            otpStep.classList.remove('hidden');
+            document.getElementById('otp-email-display').textContent = email;
+
+            // Dev mode: show OTP
+            if (res.dev_otp) {
+                this.devOtp = res.dev_otp;
+                document.getElementById('dev-otp-display').classList.remove('hidden');
+                document.getElementById('dev-otp-value').textContent = res.dev_otp;
+            }
+
+            this.createOTPInputs();
+            this.startCountdown(60);
+            toast('Password verified! OTP sent to your email.', 'success');
         } catch (e) {
             toast(e.message || 'Admin login failed', 'error');
             btn.disabled = false;
-            btn.innerHTML = 'Login as Admin <i data-lucide="shield" class="w-4 h-4"></i>';
+            btn.innerHTML = 'Next: Send OTP <i data-lucide="shield" class="w-4 h-4"></i>';
             if (window.lucide) lucide.createIcons();
         }
     },
 
     backToEmail() {
         document.getElementById('step-otp').classList.add('hidden');
-        document.getElementById('step-email').classList.remove('hidden');
+        if (this.isAdminFlow) {
+            document.getElementById('form-admin').classList.remove('hidden');
+            document.getElementById('form-student').classList.add('hidden');
+        } else {
+            document.getElementById('step-email').classList.remove('hidden');
+        }
     }
 };

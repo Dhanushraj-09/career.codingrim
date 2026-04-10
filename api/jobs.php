@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Jobs API
+ * CODINGRIM CAREER - Jobs API
  */
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -114,15 +114,17 @@ function handleListJobs() {
  * Get single job detail
  */
 function handleJobDetail() {
-    $jobId = (int)getParam('id', 0);
-    if (!$jobId) errorResponse('Job ID required');
+    $idOrSlug = getParam('id', '');
+    if (!$idOrSlug) errorResponse('Job ID or Slug required');
     
     $db = getDB();
+    $field = is_numeric($idOrSlug) ? 'j.id' : 'j.slug';
+    
     $stmt = $db->prepare("SELECT j.*, q.title as quiz_title, q.duration_minutes, q.passing_score, q.total_questions 
                           FROM jobs j 
                           LEFT JOIN quizzes q ON j.quiz_id = q.id 
-                          WHERE j.id = ?");
-    $stmt->execute([$jobId]);
+                          WHERE $field = ?");
+    $stmt->execute([$idOrSlug]);
     $job = $stmt->fetch();
     
     if (!$job) errorResponse('Job not found', 404);

@@ -1,5 +1,5 @@
 /**
- * FXI Global Career - Student Dashboard & Profile
+ * CODINGRIM CAREER - Student Dashboard & Profile
  */
 
 const StudentDashboard = {
@@ -15,18 +15,18 @@ const StudentDashboard = {
 
             c.innerHTML = `
                 <div class="mb-8 animate-fade-in">
-                    <h1 class="text-2xl font-bold text-surface-100">Welcome back, <span class="gradient-text">${escHtml(App.user?.name || 'Student')}</span>! 👋</h1>
-                    <p class="text-surface-400 mt-1">Here's your career progress at a glance</p>
+                    <h1 class="text-2xl font-bold text-white">Welcome back, <span class="gradient-text">${escHtml(App.user?.name || 'Student')}</span>! 👋</h1>
+                    <p class="text-blue-200/60 mt-1">Here's your career progress at a glance</p>
                 </div>
 
                 <!-- Stats Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     <div class="card stat-card animate-slide-up stagger-1">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="stat-icon bg-primary-500/15 text-primary-400"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                            <div class="stat-icon bg-blue-500/15 text-blue-400"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
                             <span class="badge badge-primary">${res.active_jobs || 0} Active</span>
                         </div>
-                        <div class="stat-value text-surface-100">${a.total_applications || 0}</div>
+                        <div class="stat-value text-white">${a.total_applications || 0}</div>
                         <div class="stat-label">Applications</div>
                     </div>
                     <div class="card stat-card animate-slide-up stagger-2">
@@ -40,7 +40,7 @@ const StudentDashboard = {
                         <div class="flex items-center justify-between mb-3">
                             <div class="stat-icon bg-accent-500/15 text-accent-400"><i data-lucide="brain" class="w-5 h-5"></i></div>
                         </div>
-                        <div class="stat-value text-surface-100">${q.total_attempts || 0}</div>
+                        <div class="stat-value text-white">${q.total_attempts || 0}</div>
                         <div class="stat-label">Quizzes Taken</div>
                     </div>
                     <div class="card stat-card animate-slide-up stagger-4">
@@ -54,36 +54,36 @@ const StudentDashboard = {
 
                 <!-- Quick Actions -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                    <a href="#jobs" class="card card-hover p-5 animate-slide-up stagger-3 group cursor-pointer block">
+                    <a href="/jobs" class="card card-hover p-5 animate-slide-up stagger-3 group cursor-pointer block">
                         <div class="flex items-center gap-4">
                             <div class="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center group-hover:scale-110 transition-transform">
                                 <i data-lucide="search" class="w-6 h-6 text-white"></i>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-surface-200">Browse Jobs</h3>
-                                <p class="text-sm text-surface-400">Find your next opportunity</p>
+                                <h3 class="font-semibold text-blue-100">Browse Jobs</h3>
+                                <p class="text-sm text-blue-200/60">Find your next opportunity</p>
                             </div>
                         </div>
                     </a>
-                    <a href="#my-quizzes" class="card card-hover p-5 animate-slide-up stagger-4 group cursor-pointer block">
+                    <a href="/my-quizzes" class="card card-hover p-5 animate-slide-up stagger-4 group cursor-pointer block">
                         <div class="flex items-center gap-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                 <i data-lucide="brain" class="w-6 h-6 text-white"></i>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-surface-200">Assessments</h3>
-                                <p class="text-sm text-surface-400">View your quiz history</p>
+                                <h3 class="font-semibold text-blue-100">Assessments</h3>
+                                <p class="text-sm text-blue-200/60">View your quiz history</p>
                             </div>
                         </div>
                     </a>
-                    <a href="#ai-coach" class="card card-hover p-5 animate-slide-up stagger-5 group cursor-pointer block">
+                    <a href="/ai-coach" class="card card-hover p-5 animate-slide-up stagger-5 group cursor-pointer block">
                         <div class="flex items-center gap-4">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-500 to-pink-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                                 <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-surface-200">AI Career Coach</h3>
-                                <p class="text-sm text-surface-400">Get personalized guidance</p>
+                                <h3 class="font-semibold text-blue-100">AI Career Coach</h3>
+                                <p class="text-sm text-blue-200/60">Get personalized guidance</p>
                             </div>
                         </div>
                     </a>
@@ -100,7 +100,7 @@ const StudentDashboard = {
                 ].map(s => `
                         <div class="card p-4 text-center">
                             <div class="text-2xl font-bold ${s.color.split(' ')[1]}">${s.count}</div>
-                            <div class="text-xs text-surface-400 mt-1">${s.label}</div>
+                            <div class="text-xs text-blue-200/60 mt-1">${s.label}</div>
                         </div>
                     `).join('')}
                 </div>
@@ -108,15 +108,15 @@ const StudentDashboard = {
                 <!-- Recent Applications -->
                 <div class="card animate-fade-in">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-lg font-semibold text-surface-200">Recent Applications</h3>
-                        <a href="#my-applications" class="btn btn-ghost btn-sm">View All →</a>
+                        <h3 class="text-lg font-semibold text-blue-100">Recent Applications</h3>
+                        <a href="/my-applications" class="btn btn-ghost btn-sm">View All →</a>
                     </div>
                     ${recent.length === 0 ? `
                         <div class="empty-state py-10">
                             <div class="empty-state-icon">📝</div>
                             <p class="empty-state-title">No applications yet</p>
                             <p class="empty-state-text">Start exploring jobs to begin your career journey</p>
-                            <a href="#jobs" class="btn btn-primary mt-4 btn-sm">Browse Jobs</a>
+                            <a href="/jobs" class="btn btn-primary mt-4 btn-sm">Browse Jobs</a>
                         </div>
                     ` : `
                         <div class="overflow-x-auto">
@@ -125,12 +125,17 @@ const StudentDashboard = {
                                 <tbody>
                                     ${recent.map(r => `
                                         <tr>
-                                            <td class="font-medium text-surface-200">${escHtml(r.job_title)}</td>
+                                            <td class="font-medium text-blue-100">
+                                                <div class="flex items-center gap-2">
+                                                    ${escHtml(r.job_title)}
+                                                    <span class="text-[9px] font-bold bg-surface-700 text-blue-200/60 px-1.5 py-0.5 rounded">#${r.job_id}</span>
+                                                </div>
+                                            </td>
                                             <td>${escHtml(r.company)}</td>
                                             <td>${statusBadge(r.job_type)}</td>
                                             <td>${statusBadge(r.status)}</td>
-                                            <td class="text-surface-400 text-sm">${timeAgo(r.applied_at)}</td>
-                                            <td><a href="#application/${r.id}" class="btn btn-ghost btn-sm">Track →</a></td>
+                                            <td class="text-blue-200/60 text-sm">${timeAgo(r.applied_at)}</td>
+                                            <td><a href="/application/${r.id}" class="btn btn-ghost btn-sm">Track →</a></td>
                                         </tr>
                                     `).join('')}
                                 </tbody>
@@ -155,8 +160,8 @@ const StudentDashboard = {
 
             c.innerHTML = `
                 <div class="mb-6 animate-fade-in">
-                    <h1 class="text-2xl font-bold text-surface-100">My Profile</h1>
-                    <p class="text-surface-400 mt-1">Build your professional profile</p>
+                    <h1 class="text-2xl font-bold text-white">My Profile</h1>
+                    <p class="text-blue-200/60 mt-1">Build your professional profile</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -166,27 +171,27 @@ const StudentDashboard = {
                             <div class="w-20 h-20 rounded-full gradient-primary flex items-center justify-center text-2xl font-bold text-white mx-auto mb-4">
                                 ${(p.name || p.email || '?')[0].toUpperCase()}
                             </div>
-                            <h3 class="text-lg font-semibold text-surface-200">${escHtml(p.name || 'Your Name')}</h3>
-                            <p class="text-sm text-surface-400">${escHtml(p.email)}</p>
+                            <h3 class="text-lg font-semibold text-blue-100">${escHtml(p.name || 'Your Name')}</h3>
+                            <p class="text-sm text-blue-200/60">${escHtml(p.email)}</p>
                             <p class="text-xs text-surface-500 mt-1">Member since ${timeAgo(p.member_since)}</p>
                         </div>
-                        <div class="mt-6 border-t border-surface-700/50 pt-4">
+                        <div class="mt-6 border-t border-surface-700/20 pt-4">
                             <label class="form-label text-left mb-2 block">Resume</label>
                             <div id="resume-container" class="space-y-3">
                                 ${p.resume_url ? `
-                                    <div class="flex items-center justify-between p-3 rounded-xl bg-surface-900/50 border border-surface-700">
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-[#16213e]0 border border-blue-500/20">
                                         <div class="flex items-center gap-2 text-sm text-surface-300">
-                                            <i data-lucide="file-text" class="w-5 h-5 text-primary-400"></i>
+                                            <i data-lucide="file-text" class="w-5 h-5 text-blue-400"></i>
                                             <span class="truncate max-w-[140px]">My_Resume</span>
                                         </div>
                                         <div class="flex items-center gap-1">
-                                            <a href="${p.resume_url}" target="_blank" class="p-1.5 hover:text-primary-400 transition-colors" title="View"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                                            <button onclick="document.getElementById('resume-upload').click()" class="p-1.5 hover:text-primary-400 transition-colors" title="Replace"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
+                                            <a href="${p.resume_url}" target="_blank" class="p-1.5 hover:text-blue-400 transition-colors" title="View"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                                            <button onclick="document.getElementById('resume-upload').click()" class="p-1.5 hover:text-blue-400 transition-colors" title="Replace"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
                                         </div>
                                     </div>
                                 ` : `
-                                    <button onclick="document.getElementById('resume-upload').click()" class="w-full p-4 rounded-xl border-2 border-dashed border-surface-700 hover:border-primary-500 hover:bg-primary-500/5 transition-all text-sm text-surface-400 flex flex-col items-center gap-2 group">
-                                        <div class="p-2 rounded-lg bg-surface-800 group-hover:bg-primary-500/10"><i data-lucide="upload-cloud" class="w-5 h-5 group-hover:text-primary-400"></i></div>
+                                    <button onclick="document.getElementById('resume-upload').click()" class="w-full p-4 rounded-xl border-2 border-dashed border-blue-500/20 hover:border-primary-500 hover:bg-primary-500/5 transition-all text-sm text-blue-200/60 flex flex-col items-center gap-2 group">
+                                        <div class="p-2 rounded-lg bg-[#16213e] group-hover:bg-blue-500/10"><i data-lucide="upload-cloud" class="w-5 h-5 group-hover:text-blue-400"></i></div>
                                         Upload Resume (PDF/Doc)
                                     </button>
                                 `}
@@ -194,12 +199,12 @@ const StudentDashboard = {
                                 <p class="text-[10px] text-surface-500 text-center uppercase tracking-wider">PDF, DOC, DOCX up to 5MB</p>
                             </div>
                         </div>
-                        <hr class="my-4 border-surface-700/50">
+                        <hr class="my-4 border-surface-700/20">
                         <div class="space-y-3 text-sm">
-                            ${p.phone ? `<div class="flex items-center gap-2 text-surface-400"><i data-lucide="phone" class="w-4 h-4"></i>${escHtml(p.phone)}</div>` : ''}
-                            ${p.location ? `<div class="flex items-center gap-2 text-surface-400"><i data-lucide="map-pin" class="w-4 h-4"></i>${escHtml(p.location)}</div>` : ''}
-                            ${p.linkedin_url ? `<div class="flex items-center gap-2 text-surface-400"><i data-lucide="linkedin" class="w-4 h-4"></i><a href="${escHtml(p.linkedin_url)}" target="_blank" class="text-primary-400 hover:underline">LinkedIn</a></div>` : ''}
-                            ${p.github_url ? `<div class="flex items-center gap-2 text-surface-400"><i data-lucide="github" class="w-4 h-4"></i><a href="${escHtml(p.github_url)}" target="_blank" class="text-primary-400 hover:underline">GitHub</a></div>` : ''}
+                            ${p.phone ? `<div class="flex items-center gap-2 text-blue-200/60"><i data-lucide="phone" class="w-4 h-4"></i>${escHtml(p.phone)}</div>` : ''}
+                            ${p.location ? `<div class="flex items-center gap-2 text-blue-200/60"><i data-lucide="map-pin" class="w-4 h-4"></i>${escHtml(p.location)}</div>` : ''}
+                            ${p.linkedin_url ? `<div class="flex items-center gap-2 text-blue-200/60"><i data-lucide="linkedin" class="w-4 h-4"></i><a href="${escHtml(p.linkedin_url)}" target="_blank" class="text-blue-400 hover:underline">LinkedIn</a></div>` : ''}
+                            ${p.github_url ? `<div class="flex items-center gap-2 text-blue-200/60"><i data-lucide="github" class="w-4 h-4"></i><a href="${escHtml(p.github_url)}" target="_blank" class="text-blue-400 hover:underline">GitHub</a></div>` : ''}
                         </div>
                     </div>
 
@@ -207,7 +212,7 @@ const StudentDashboard = {
                     <div class="lg:col-span-2 space-y-6">
                         <!-- Basic Info -->
                         <div class="card animate-slide-up stagger-2">
-                            <h3 class="text-lg font-semibold text-surface-200 mb-4 flex items-center gap-2"><i data-lucide="user" class="w-5 h-5 text-primary-400"></i> Basic Information</h3>
+                            <h3 class="text-lg font-semibold text-blue-100 mb-4 flex items-center gap-2"><i data-lucide="user" class="w-5 h-5 text-blue-400"></i> Basic Information</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div><label class="form-label">Full Name</label><input type="text" id="p-name" class="form-input" value="${escHtml(p.name || '')}"></div>
                                 <div><label class="form-label">Phone</label><input type="text" id="p-phone" class="form-input" value="${escHtml(p.phone || '')}"></div>
@@ -224,7 +229,7 @@ const StudentDashboard = {
 
                         <!-- Skills -->
                         <div class="card animate-slide-up stagger-3">
-                            <h3 class="text-lg font-semibold text-surface-200 mb-4 flex items-center gap-2"><i data-lucide="star" class="w-5 h-5 text-yellow-400"></i> Skills</h3>
+                            <h3 class="text-lg font-semibold text-blue-100 mb-4 flex items-center gap-2"><i data-lucide="star" class="w-5 h-5 text-yellow-400"></i> Skills</h3>
                             <div id="skills-list" class="flex flex-wrap gap-2 mb-3">
                                 ${(p.skills || []).map(s => `<span class="chip chip-removable" onclick="StudentDashboard.removeSkill(this)">${escHtml(s)} ×</span>`).join('')}
                             </div>
@@ -236,13 +241,13 @@ const StudentDashboard = {
 
                         <!-- Education -->
                         <div class="card animate-slide-up stagger-4">
-                            <h3 class="text-lg font-semibold text-surface-200 mb-4 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-5 h-5 text-blue-400"></i> Education</h3>
+                            <h3 class="text-lg font-semibold text-blue-100 mb-4 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-5 h-5 text-blue-400"></i> Education</h3>
                             <div id="edu-list" class="space-y-3 mb-4">
                                 ${(p.education || []).map((e, i) => `
-                                    <div class="p-3 rounded-lg bg-surface-900/50 flex items-start justify-between">
+                                    <div class="p-3 rounded-lg bg-[#16213e]0 flex items-start justify-between">
                                         <div>
-                                            <p class="font-medium text-surface-200">${escHtml(e.degree || e)}</p>
-                                            ${e.institution ? `<p class="text-sm text-surface-400">${escHtml(e.institution)}</p>` : ''}
+                                            <p class="font-medium text-blue-100">${escHtml(e.degree || e)}</p>
+                                            ${e.institution ? `<p class="text-sm text-blue-200/60">${escHtml(e.institution)}</p>` : ''}
                                             ${e.year ? `<p class="text-xs text-surface-500">${e.year}</p>` : ''}
                                         </div>
                                         <button onclick="StudentDashboard.removeEdu(${i})" class="btn btn-ghost btn-sm text-red-400">×</button>
@@ -261,14 +266,14 @@ const StudentDashboard = {
 
                         <!-- Projects -->
                         <div class="card animate-slide-up stagger-5">
-                            <h3 class="text-lg font-semibold text-surface-200 mb-4 flex items-center gap-2"><i data-lucide="folder" class="w-5 h-5 text-green-400"></i> Projects</h3>
+                            <h3 class="text-lg font-semibold text-blue-100 mb-4 flex items-center gap-2"><i data-lucide="folder" class="w-5 h-5 text-green-400"></i> Projects</h3>
                             <div id="proj-list" class="space-y-3 mb-4">
                                 ${(p.projects || []).map((pr, i) => `
-                                    <div class="p-3 rounded-lg bg-surface-900/50 flex items-start justify-between">
+                                    <div class="p-3 rounded-lg bg-[#16213e]0 flex items-start justify-between">
                                         <div>
-                                            <p class="font-medium text-surface-200">${escHtml(pr.name || pr)}</p>
-                                            ${pr.description ? `<p class="text-sm text-surface-400">${escHtml(pr.description)}</p>` : ''}
-                                            ${pr.url ? `<a href="${escHtml(pr.url)}" target="_blank" class="text-xs text-primary-400 hover:underline">${escHtml(pr.url)}</a>` : ''}
+                                            <p class="font-medium text-blue-100">${escHtml(pr.name || pr)}</p>
+                                            ${pr.description ? `<p class="text-sm text-blue-200/60">${escHtml(pr.description)}</p>` : ''}
+                                            ${pr.url ? `<a href="${escHtml(pr.url)}" target="_blank" class="text-xs text-blue-400 hover:underline">${escHtml(pr.url)}</a>` : ''}
                                         </div>
                                         <button onclick="StudentDashboard.removeProject(${i})" class="btn btn-ghost btn-sm text-red-400">×</button>
                                     </div>
@@ -319,8 +324,8 @@ const StudentDashboard = {
         const list = document.getElementById('edu-list');
         const idx = list.children.length;
         list.innerHTML += `
-            <div class="p-3 rounded-lg bg-surface-900/50 flex items-start justify-between">
-                <div><p class="font-medium text-surface-200">${escHtml(degree)}</p>${inst ? `<p class="text-sm text-surface-400">${escHtml(inst)}</p>` : ''}${year ? `<p class="text-xs text-surface-500">${year}</p>` : ''}</div>
+            <div class="p-3 rounded-lg bg-[#16213e]0 flex items-start justify-between">
+                <div><p class="font-medium text-blue-100">${escHtml(degree)}</p>${inst ? `<p class="text-sm text-blue-200/60">${escHtml(inst)}</p>` : ''}${year ? `<p class="text-xs text-surface-500">${year}</p>` : ''}</div>
                 <button onclick="this.parentElement.remove()" class="btn btn-ghost btn-sm text-red-400">×</button>
             </div>`;
         document.getElementById('edu-degree').value = '';
@@ -341,8 +346,8 @@ const StudentDashboard = {
         if (!name) { toast('Please enter project name', 'warning'); return; }
         const list = document.getElementById('proj-list');
         list.innerHTML += `
-            <div class="p-3 rounded-lg bg-surface-900/50 flex items-start justify-between">
-                <div><p class="font-medium text-surface-200">${escHtml(name)}</p>${desc ? `<p class="text-sm text-surface-400">${escHtml(desc)}</p>` : ''}${url ? `<a href="${escHtml(url)}" target="_blank" class="text-xs text-primary-400">${escHtml(url)}</a>` : ''}</div>
+            <div class="p-3 rounded-lg bg-[#16213e]0 flex items-start justify-between">
+                <div><p class="font-medium text-blue-100">${escHtml(name)}</p>${desc ? `<p class="text-sm text-blue-200/60">${escHtml(desc)}</p>` : ''}${url ? `<a href="${escHtml(url)}" target="_blank" class="text-xs text-blue-400">${escHtml(url)}</a>` : ''}</div>
                 <button onclick="this.parentElement.remove()" class="btn btn-ghost btn-sm text-red-400">×</button>
             </div>`;
         document.getElementById('proj-name').value = '';

@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Quiz/Assessment API
+ * CODINGRIM CAREER - Quiz/Assessment API
  */
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -121,9 +121,22 @@ function handleSubmitQuiz() {
     $totalQuestions = count($questions);
     
     foreach ($questions as $q) {
-        $userAnswer = $answers[$q['id']] ?? -1;
-        if ((int)$userAnswer === (int)$q['correct']) {
-            $correctCount++;
+        $userAnswer = $answers[$q['id']] ?? '';
+        $type = $q['type'] ?? 'mcq';
+        
+        if ($type === 'mcq') {
+            if ((int)$userAnswer === (int)($q['correct'] ?? -1)) {
+                $correctCount++;
+            }
+        } elseif ($type === 'fill_blank') {
+            if (trim(strtolower((string)$userAnswer)) === trim(strtolower((string)($q['correct_text'] ?? '')))) {
+                $correctCount++;
+            }
+        } elseif ($type === 'open_response') {
+            // Simple auto-grade: if not empty, it's correct
+            if (!empty(trim((string)$userAnswer))) {
+                $correctCount++;
+            }
         }
     }
     
@@ -199,13 +212,26 @@ function handleGetResult() {
         $userAnswers = json_decode($attempt['answers'], true) ?: [];
         
         $breakdown = array_map(function($q) use ($userAnswers) {
-            $userChoice = $userAnswers[$q['id']] ?? -1;
+            $userChoice = $userAnswers[$q['id']] ?? '';
+            $type = $q['type'] ?? 'mcq';
+            
+            $isCorrect = false;
+            if ($type === 'mcq') {
+                $isCorrect = (int)$userChoice === (int)($q['correct'] ?? -1);
+            } elseif ($type === 'fill_blank') {
+                $isCorrect = trim(strtolower((string)$userChoice)) === trim(strtolower((string)($q['correct_text'] ?? '')));
+            } elseif ($type === 'open_response') {
+                $isCorrect = !empty(trim((string)$userChoice));
+            }
+
             return [
+                'type' => $type,
                 'question' => $q['question'],
-                'options' => $q['options'],
-                'correct_answer' => $q['correct'],
-                'user_answer' => (int)$userChoice,
-                'is_correct' => (int)$userChoice === (int)$q['correct']
+                'options' => $q['options'] ?? [],
+                'correct_answer' => $q['correct'] ?? null,
+                'correct_text' => $q['correct_text'] ?? null,
+                'user_answer' => $userChoice,
+                'is_correct' => $isCorrect
             ];
         }, $questions);
         

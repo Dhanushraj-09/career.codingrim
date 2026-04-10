@@ -1,6 +1,6 @@
 <?php
 /**
- * FXI Global Career - Authentication & Session Middleware
+ * CODINGRIM CAREER - Authentication & Session Middleware
  */
 
 require_once __DIR__ . '/db.php';
