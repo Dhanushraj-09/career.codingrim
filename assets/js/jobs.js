@@ -86,11 +86,37 @@ const Jobs = {
                     <div class="space-y-4">
                         <div class="card animate-slide-right stagger-2">
                             ${j.my_application ? `
-                                <div class="text-center"><div class="w-14 h-14 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-3"><i data-lucide="check-circle" class="w-7 h-7 text-green-400"></i></div><h3 class="font-semibold text-blue-100">Already Applied</h3><p class="text-sm text-blue-200/60 mt-1">Status: ${statusBadge(j.my_application.status)}</p><a href="/application/${j.my_application.id}" class="btn btn-primary w-full mt-4">Track Application</a></div>
-                            `: j.quiz_id && !j.quiz_passed ? `
-                                <div class="text-center"><div class="w-14 h-14 rounded-full bg-yellow-500/15 flex items-center justify-center mx-auto mb-3"><i data-lucide="brain" class="w-7 h-7 text-yellow-400"></i></div><h3 class="font-semibold text-blue-100">Assessment Required</h3><p class="text-sm text-blue-200/60 mt-1">Pass the quiz to apply</p><a href="/quiz/${j.quiz_id}" class="btn btn-primary w-full mt-4">Take Assessment</a></div>
-                            `: `
-                                <div class="text-center"><h3 class="font-semibold text-blue-100 mb-2">Ready to Apply?</h3>${j.quiz_id && j.quiz_passed ? '<p class="text-sm text-green-400 mb-3">✅ Assessment passed!</p>' : ''}<a href="/apply/${j.id}" class="btn btn-primary w-full btn-lg">Apply Now</a></div>
+                                ${j.quiz_id && !j.quiz_passed ? `
+                                    <div class="text-center">
+                                        <div class="w-14 h-14 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-3"><i data-lucide="check-circle" class="w-7 h-7 text-green-400"></i></div>
+                                        <h3 class="font-semibold text-blue-100">Application Submitted ✅</h3>
+                                        <p class="text-sm text-blue-200/60 mt-1 mb-4">Now complete the assessment to process your application.</p>
+                                        <a href="/quiz/${j.quiz_id}" class="btn btn-primary w-full btn-lg"><i data-lucide="brain" class="w-5 h-5"></i> Take Assessment</a>
+                                        <a href="/application/${j.my_application.id}" class="btn btn-ghost btn-sm w-full mt-2">Track Status</a>
+                                    </div>
+                                ` : `
+                                    <div class="text-center">
+                                        <div class="w-14 h-14 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-3"><i data-lucide="check-circle" class="w-7 h-7 text-green-400"></i></div>
+                                        <h3 class="font-semibold text-blue-100">Already Applied</h3>
+                                        <p class="text-sm text-blue-200/60 mt-1">Status: ${statusBadge(j.my_application.status)}</p>
+                                        ${j.quiz_id && j.quiz_passed ? '<p class="text-sm text-green-400 mt-2">✅ Assessment passed!</p>' : ''}
+                                        <a href="/application/${j.my_application.id}" class="btn btn-primary w-full mt-4">Track Application</a>
+                                    </div>
+                                `}
+                            ` : `
+                                <div class="text-center space-y-4">
+                                    <div>
+                                        <h3 class="font-semibold text-blue-100 mb-2">Step 1: Apply</h3>
+                                        <a href="/apply/${j.id}" class="btn btn-primary w-full btn-lg shadow-lg shadow-primary-500/20"><i data-lucide="send" class="w-5 h-5"></i> Apply Now</a>
+                                    </div>
+                                    ${j.quiz_id ? `
+                                        <div class="pt-3 border-t border-surface-700/30">
+                                            <h3 class="font-semibold text-blue-100 mb-2">Step 2: Assessment</h3>
+                                            <button class="btn btn-secondary w-full btn-lg opacity-50 cursor-not-allowed" disabled><i data-lucide="brain" class="w-5 h-5"></i> Take Assessment</button>
+                                            <p class="text-[11px] text-surface-500 mt-2">Apply first to unlock the assessment</p>
+                                        </div>
+                                    ` : ''}
+                                </div>
                             `}
                         </div>
                         <div class="card animate-slide-right stagger-3"><h3 class="font-semibold text-blue-100 mb-3 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-accent-400"></i> AI Coach</h3><div class="space-y-2"><button onclick="AICoach.getResumeAdvice(${j.id})" class="btn btn-secondary w-full btn-sm">Resume Tips</button><button onclick="AICoach.getInterviewPrep(${j.id},'technical')" class="btn btn-secondary w-full btn-sm">Interview Prep</button></div></div>
@@ -111,18 +137,24 @@ const Jobs = {
                 <div class="max-w-2xl mx-auto"><div class="card animate-slide-up">
                     <div class="text-center mb-6"><div class="w-14 h-14 rounded-xl gradient-primary flex items-center justify-center mx-auto mb-3"><i data-lucide="send" class="w-7 h-7 text-white"></i></div><h2 class="text-xl font-bold text-white">Apply for ${escHtml(j.title)}</h2><p class="text-blue-200/60">${escHtml(j.company)}</p></div>
                     <div class="space-y-4"><div><label class="form-label">Professional Summary</label><textarea id="apply-summary" class="form-input" rows="4" placeholder="Describe your relevant experience..."></textarea></div><div><label class="form-label">Cover Letter (Optional)</label><textarea id="apply-cover" class="form-input" rows="5" placeholder="Write a cover letter..."></textarea></div>
-                    <button onclick="Jobs.submitApplication(${j.id})" id="btn-submit-app" class="btn btn-primary btn-lg w-full"><i data-lucide="send" class="w-5 h-5"></i> Submit</button></div>
+                    <button onclick="Jobs.submitApplication(${j.id}, ${j.quiz_id || 'null'})" id="btn-submit-app" class="btn btn-primary btn-lg w-full"><i data-lucide="send" class="w-5 h-5"></i> Submit</button></div>
                 </div></div>`;
             if (window.lucide) lucide.createIcons();
         } catch (e) { c.innerHTML = `<p class="text-red-400 text-center py-20">${e.message}</p>`; }
     },
 
-    async submitApplication(jobId) {
+    async submitApplication(jobId, quizId) {
         const btn = document.getElementById('btn-submit-app');
-        btn.disabled = true; btn.innerHTML = '<div class="spinner"></div> Submitting...';
+        btn.disabled = true; btn.innerHTML = `<div class="spinner spinner-xs"></div> Submitting...`;
         try {
             await api('api/jobs.php?action=apply', 'POST', { job_id: jobId, professional_summary: document.getElementById('apply-summary').value, cover_letter: document.getElementById('apply-cover').value });
-            toast('Application submitted! 🎉', 'success'); App.navigate('/my-applications');
+            toast('Application submitted! 🎉', 'success');
+
+            if (quizId) {
+                setTimeout(() => App.navigate(`/quiz/${quizId}`), 1000);
+            } else {
+                App.navigate('/my-applications');
+            }
         } catch (e) { toast(e.message || 'Failed', 'error'); btn.disabled = false; btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Submit'; if (window.lucide) lucide.createIcons(); }
     },
 

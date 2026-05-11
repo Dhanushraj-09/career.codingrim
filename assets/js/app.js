@@ -212,13 +212,7 @@ const App = {
             <aside class="sidebar" id="sidebar">
                 <div class="p-5 border-b border-surface-700/20">
                     <div class="flex items-center justify-center">
-                        <img src="assets/img/logo.png?v=1.2" alt="Logo" class="${isAdmin ? 'w-32 h-16' : 'w-10 h-10'} object-contain">
-                        ${isAdmin ? '' : `
-                        <div>
-                            <h1 class="text-lg font-bold gradient-text">CODINGRIM CAREER</h1>
-                            <p class="text-xs text-blue-200/60">Career Portal</p>
-                        </div>
-                        `}
+                        <img src="assets/img/logo.png?v=1.2" alt="Logo" class="w-40 h-20 object-contain">
                     </div>
                 </div>
                 <nav class="p-4 flex flex-col gap-1">

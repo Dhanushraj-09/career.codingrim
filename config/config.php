@@ -34,7 +34,7 @@ define('ADMIN_EMAIL', 'hr.codingrim@gmail.com');
 define('SESSION_LIFETIME', 86400); // 24 hours
 
 // Email Settings (Dev mode = show OTP on screen)
-define('DEV_MODE', false);
+define('DEV_MODE', true);
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
 define('SMTP_USER', 'hr.codingrim@gmail.com');

@@ -66,8 +66,9 @@ function handleStartQuiz() {
     $clientQuestions = array_map(function($q) {
         return [
             'id' => $q['id'],
+            'type' => $q['type'] ?? 'mcq',
             'question' => $q['question'],
-            'options' => $q['options']
+            'options' => $q['options'] ?? []
         ];
     }, $questions);
     

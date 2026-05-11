@@ -21,12 +21,12 @@ try {
     
     if ($user) {
         // Update existing user to admin
-        $stmt = $db->prepare("UPDATE users SET role = 'admin', password = ?, name = 'Admin Dhanush' WHERE id = ?");
+        $stmt = $db->prepare("UPDATE users SET role = 'admin', password = ?, name = 'Admin codingrim ' WHERE id = ?");
         $stmt->execute([$hashedPassword, $user['id']]);
         echo "Successfully promoted existing user to admin (ID: {$user['id']})\n";
     } else {
         // Create new admin
-        $stmt = $db->prepare("INSERT INTO users (email, password, name, role) VALUES (?, ?, 'Admin Dhanush', 'admin')");
+        $stmt = $db->prepare("INSERT INTO users (email, password, name, role) VALUES (?, ?, 'Admin codingrim ', 'admin')");
         $stmt->execute([$email, $hashedPassword]);
         echo "Created new admin user: rdhanu2002@gmail.com\n";
     }

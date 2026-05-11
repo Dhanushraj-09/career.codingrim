@@ -191,15 +191,6 @@ function handleApply() {
     $stmt->execute([$user['id'], $jobId]);
     if ($stmt->fetch()) errorResponse('You have already applied for this job');
     
-    // Check quiz requirement
-    if ($job['quiz_id']) {
-        $stmt = $db->prepare("SELECT passed FROM quiz_attempts WHERE user_id = ? AND quiz_id = ? AND passed = 1 LIMIT 1");
-        $stmt->execute([$user['id'], $job['quiz_id']]);
-        if (!$stmt->fetch()) {
-            errorResponse('You must pass the required assessment before applying');
-        }
-    }
-    
     // Create application
     $stmt = $db->prepare("INSERT INTO applications (user_id, job_id, professional_summary, cover_letter) VALUES (?, ?, ?, ?)");
     $stmt->execute([$user['id'], $jobId, $summary, $coverLetter]);
